@@ -1,0 +1,273 @@
+.excel-upload {
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.excel-upload__card {
+  background: var(--bg-secondary);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+}
+
+.excel-upload__header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.excel-upload__header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.excel-upload__header p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.excel-upload__requirements {
+  background: linear-gradient(135deg, rgba(74, 144, 226, 0.08) 0%, rgba(31, 58, 95, 0.05) 100%);
+  border: 2px solid rgba(74, 144, 226, 0.2);
+  border-left: 5px solid var(--serenity-blue);
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 32px;
+}
+
+.excel-upload__requirements h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--deep-navy);
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.excel-upload__requirements h3::before {
+  content: '📋';
+  font-size: 20px;
+}
+
+.columns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.column-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+/* Dark theme removed */
+
+.column-item:hover {
+  background: rgba(74, 144, 226, 0.1);
+  transform: translateX(4px);
+}
+
+.column-item svg {
+  color: var(--serenity-blue);
+  flex-shrink: 0;
+}
+
+.excel-upload__dropzone {
+  margin-bottom: 24px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.excel-upload__input {
+  display: none;
+}
+
+.excel-upload__dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  border: 3px dashed var(--border-color);
+  border-radius: 16px;
+  background: var(--bg-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-height: 300px;
+}
+
+.excel-upload__dropzone:hover .excel-upload__dropzone-content {
+  border-color: var(--serenity-blue);
+  background: rgba(74, 144, 226, 0.03);
+  transform: scale(1.01);
+}
+
+.excel-upload__dropzone--active .excel-upload__dropzone-content {
+  border-color: var(--serenity-blue);
+  background: rgba(74, 144, 226, 0.08);
+  border-style: solid;
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+}
+
+.excel-upload__icon {
+  color: var(--serenity-blue);
+  margin-bottom: 20px;
+  opacity: 0.9;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.excel-upload__text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.excel-upload__divider {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  margin: 16px 0;
+  display: block;
+  font-weight: 500;
+}
+
+.excel-upload__hint {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  display: block;
+  margin-top: 16px;
+}
+
+.excel-upload__file-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(74, 144, 226, 0.08);
+  border-radius: 12px;
+  margin: 20px 0;
+  min-width: 300px;
+}
+
+.excel-upload__file-info svg {
+  color: var(--serenity-blue);
+}
+
+.excel-upload__filename {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.excel-upload__filesize {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.excel-upload__error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(231, 76, 60, 0.1);
+  border: 2px solid rgba(231, 76, 60, 0.3);
+  border-left: 5px solid #E74C3C;
+  border-radius: 10px;
+  color: #E74C3C;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.excel-upload__error svg {
+  flex-shrink: 0;
+}
+
+.excel-upload__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .excel-upload__card {
+    padding: 28px 20px;
+  }
+
+  .excel-upload__header h2 {
+    font-size: 24px;
+  }
+
+  .columns-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .excel-upload__dropzone-content {
+    padding: 40px 24px;
+    min-height: 250px;
+  }
+
+  .excel-upload__icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .excel-upload__text {
+    font-size: 16px;
+  }
+
+  .excel-upload__actions {
+    flex-direction: column-reverse;
+  }
+
+  .excel-upload__actions button {
+    width: 100%;
+  }
+}

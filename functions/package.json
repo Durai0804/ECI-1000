@@ -1,0 +1,19 @@
+{
+  "name": "eci-1000-functions",
+  "description": "Firebase Cloud Functions for sending SMS via Twilio",
+  "engines": { "node": "18" },
+  "type": "module",
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "firebase-functions": "^4.8.2",
+    "firebase-admin": "^11.11.1",
+    "axios": "^1.7.7",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "googleapis": "^131.0.0"
+  }
+}

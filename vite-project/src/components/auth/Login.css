@@ -1,0 +1,491 @@
+/* ============================================
+   ECI-1000 E-Receipt System - Login with Liquid Ether
+   Clean, Centered, with Animated Background Support
+   ============================================ */
+
+/* ============================================
+   1. CSS VARIABLES
+   ============================================ */
+
+:root {
+  --church-purple: #663399;
+  --soft-blue: #4A90E2;
+  --deep-navy: #1F3A5F;
+  --error-red: #E74C3C;
+  --success-green: #27AE60;
+  /* Default (light) theme variables */
+  --bg-primary: #F5F7FA;
+  --bg-secondary: #FFFFFF;
+  --text-primary: #1A202C;
+  --text-secondary: #4A5568;
+  --text-tertiary: #718096;
+  --border-color: #E2E8F0;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 30px 80px rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   2. PAGE LAYOUT - CENTERED WITH BACKGROUND
+   ============================================ */
+
+.login-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden; /* Contains background */
+}
+
+/* Fallback gradient (if no Liquid Ether) */
+.login-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(102, 51, 153, 0.05), transparent 50%),
+              radial-gradient(circle at bottom left, rgba(74, 144, 226, 0.05), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Background Layer - For Liquid Ether */
+.login-background,
+.liquid-ether-container {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* ============================================
+   3. CONTAINER - CENTERED ABOVE BACKGROUND
+   ============================================ */
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 10;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   4. CARD - GLASS MORPHISM
+   ============================================ */
+
+.login-card {
+  background: rgba(240, 240, 240, 0.85); /* ← Changed from 0.95 */
+  backdrop-filter: blur(20px);           /* ← Increased from 12px */
+  -webkit-backdrop-filter: blur(200px);
+  padding: 48px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.3); /* ← More transparent border */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+
+.login-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+
+
+/* ============================================
+   5. LOGO SECTION
+   ============================================ */
+
+.login-logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.login-logo {
+  width: 160px;
+  height: auto;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(102, 51, 153, 0.15);
+  transition: transform 0.3s ease;
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.login-logo:hover {
+  transform: scale(1.05);
+  animation: none;
+}
+
+.login-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--church-purple);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   6. WELCOME SECTION
+   ============================================ */
+
+.login-welcome {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-welcome h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.login-welcome p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   7. FORM ELEMENTS
+   ============================================ */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  transition: color 0.3s ease;
+  z-index: 1;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px 14px 48px;
+  font-size: 15px;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  outline: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.form-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.form-input:focus {
+  border-color: var(--soft-blue);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.08);
+}
+
+.form-input:focus ~ .input-icon {
+  color: var(--soft-blue);
+}
+
+/* Password Input */
+.input-wrapper input#password {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.password-toggle:hover {
+  background: var(--bg-primary);
+  color: var(--soft-blue);
+}
+
+/* ============================================
+   8. ERROR STATES
+   ============================================ */
+
+.form-input--error {
+  border-color: var(--error-red);
+  background: rgba(231, 76, 60, 0.02);
+}
+
+.form-input--error:focus {
+  box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.08);
+}
+
+.error-text {
+  font-size: 12px;
+  color: var(--error-red);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.error-text::before {
+  content: '⚠';
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(231, 76, 60, 0.06);
+  border: 1px solid rgba(231, 76, 60, 0.2);
+  border-left: 4px solid var(--error-red);
+  color: var(--error-red);
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   9. FORM OPTIONS
+   ============================================ */
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--soft-blue);
+}
+
+.forgot-password {
+  background: none;
+  border: none;
+  color: var(--soft-blue);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+  color: var(--church-purple);
+  text-decoration: underline;
+}
+
+/* ============================================
+   10. HELP SECTION
+   ============================================ */
+
+.login-help {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.login-help p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.contact-link {
+  background: none;
+  border: none;
+  color: var(--soft-blue);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.contact-link:hover {
+  color: var(--church-purple);
+  text-decoration: underline;
+}
+
+/* ============================================
+   11. FOOTER
+   ============================================ */
+
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  padding: 20px;
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.login-footer p {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin: 4px 0;
+}
+
+.footer-note {
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ============================================
+   12. ANIMATIONS
+   ============================================ */
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+  20%, 40%, 60%, 80% { transform: translateX(8px); }
+}
+
+/* ============================================
+   13. RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 20px;
+  }
+
+  .login-card {
+    padding: 36px 28px;
+    border-radius: 20px;
+  }
+
+  .login-logo {
+    width: 120px;
+  }
+
+  .login-title {
+    font-size: 20px;
+  }
+
+  .login-welcome h2 {
+    font-size: 20px;
+  }
+
+  .form-input {
+    padding: 12px 14px 12px 44px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .login-card {
+    padding: 28px 20px;
+  }
+
+  .login-logo {
+    width: 100px;
+  }
+
+  .login-title {
+    font-size: 18px;
+    white-space: normal;
+  }
+}

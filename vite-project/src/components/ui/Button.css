@@ -1,0 +1,132 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Sizes */
+.btn--small {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn--medium {
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+.btn--large {
+  padding: 16px 32px;
+  font-size: 18px;
+}
+
+/* Variants */
+.btn--primary {
+  background: #1F3A5F;
+  color: white;
+}
+
+.btn--primary:hover:not(.btn--disabled) {
+  background: #152b47;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(31, 58, 95, 0.3);
+}
+
+.btn--secondary {
+  background: #4A90E2;
+  color: white;
+}
+
+.btn--secondary:hover:not(.btn--disabled) {
+  background: #3a7bc8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.btn--accent {
+  background: #7F9B65;
+  color: white;
+}
+
+.btn--accent:hover:not(.btn--disabled) {
+  background: #6a8354;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(127, 155, 101, 0.3);
+}
+
+.btn--cta {
+  background: #D9A441;
+  color: white;
+}
+
+.btn--cta:hover:not(.btn--disabled) {
+  background: #c08f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(217, 164, 65, 0.3);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 2px solid #1F3A5F;
+  color: #1F3A5F;
+}
+
+.btn--outline:hover:not(.btn--disabled) {
+  background: #1F3A5F;
+  color: white;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: #1F3A5F;
+}
+
+.btn--ghost:hover:not(.btn--disabled) {
+  background: rgba(31, 58, 95, 0.1);
+}
+
+/* Full width */
+.btn--full-width {
+  width: 100%;
+}
+
+/* Disabled state */
+.btn--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Icon */
+.btn__icon {
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btn--small {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .btn--medium {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+
+  .btn--large {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+}
